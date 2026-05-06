@@ -19,12 +19,14 @@
 #
 # To replace placeholder artwork: swap SVGs in logos/ and rebuild.
 
-FROM docker.io/library/alpine:latest AS builder
+FROM docker.io/library/debian:bookworm-slim AS builder
 
-RUN apk add --no-cache \
+RUN apt-get update && \
+    DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+        librsvg2-bin \
         imagemagick \
-        librsvg \
-        font-noto
+        binutils \
+    && rm -rf /var/lib/apt/lists/*
 
 COPY logos/ /logos/
 
